@@ -1,0 +1,72 @@
+.openplug .form-table fieldset label.openplug-replace-place:not(.openplug-choice) {
+	display: flex;
+	gap: 8px;
+	margin: 0 0 12px !important;
+}
+
+.openplug .form-table fieldset .openplug-replace-place .description {
+	margin: 0;
+}
+
+.openplug-replace-place input {
+	flex: none;
+	margin-top: 2px;
+}
+
+#openplug-find,
+#openplug-with {
+	field-sizing: content;
+	min-height: 32px;
+}
+
+.openplug-replace-rows {
+	margin: 16px 0;
+}
+
+.openplug-replace-rows li {
+	margin: 0;
+	padding: 12px 0;
+	border-top: 1px solid #e2e4e7;
+}
+
+.openplug-replace-sample {
+	margin: 8px 0 0;
+	padding: 8px 12px;
+	border-radius: 4px;
+	background: #f6f7f7;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+.openplug-replace-sample del {
+	background: #facfd2;
+	color: #691c1c;
+}
+
+.openplug-replace-sample ins {
+	background: #b8e6bf;
+	color: #00450c;
+	text-decoration: none;
+}
+
+.openplug-replace-rows li:has(input[type="checkbox"]:not(:checked)) .openplug-replace-sample {
+	opacity: .55;
+}
+
+.openplug-replace-pages .page-numbers {
+	padding: 4px 8px;
+}
+
+.openplug-body [data-openplug-job] progress {
+	width: 100%;
+	height: 12px;
+}
+
+.openplug-panel form:has([name="pick"]) {
+	display: inline-block;
+	margin: 8px 4px 0 0;
+}
+
+.openplug-action form {
+	display: inline-block;
+}

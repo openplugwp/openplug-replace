@@ -18,7 +18,8 @@ await settingsPages(admin, PAGE, 'openplug_replace');
 await suite(admin, 'openplug-replace', { old: 'tools.php' });
 
 // Everything the database holds, but for what is ours or changes by itself.
-const sums = () => php(`$r=array();foreach($wpdb->get_col('SHOW TABLES') as $t)if(!preg_match('/options|usermeta|openplug/',$t))$r[$t]=$wpdb->get_row("CHECKSUM TABLE \`$t\`",ARRAY_N)[1];foreach($wpdb->get_results("SELECT option_name n,option_value v FROM $wpdb->options WHERE option_name NOT LIKE '%transient%' AND option_name NOT LIKE '%openplug%' AND option_name NOT IN ('cron','rewrite_rules','_wp_suggested_policy_text_has_changed')") as $o)$r[$o->n]=md5($o->v);return $r;`);
+// recovery_keys: WordPress writes it once a day by itself.
+const sums = () => php(`$r=array();foreach($wpdb->get_col('SHOW TABLES') as $t)if(!preg_match('/options|usermeta|openplug/',$t))$r[$t]=$wpdb->get_row("CHECKSUM TABLE \`$t\`",ARRAY_N)[1];foreach($wpdb->get_results("SELECT option_name n,option_value v FROM $wpdb->options WHERE option_name NOT LIKE '%transient%' AND option_name NOT LIKE '%openplug%' AND option_name NOT IN ('cron','rewrite_rules','_wp_suggested_policy_text_has_changed','recovery_keys')") as $o)$r[$o->n]=md5($o->v);return $r;`);
 const different = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => a[k] !== b[k]);
 
 // Values of every kind, written to the database as they are.

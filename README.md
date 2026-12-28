@@ -39,8 +39,9 @@ Without git: **Code → Download ZIP**, unzip it, rename the folder to `openplug
 
 - One option for the settings, one for the list of what was replaced, one for the work in progress.
 - One table with the spots found and, once replaced, what was there before. Searches are forgotten after a day, old values after the time you choose.
-- It contacts no other server.
+- For its work it contacts no other server.
 - Deleting the plugin removes all this. What was replaced stays so, and can no longer be undone.
+- The copy from openplugwp.com asks our site for the list of the new versions, when WordPress looks for its own. The list is the same for everybody: the question does not say which site asks, nor which plugins it has. `add_filter( 'openplug_updates', '__return_false' );` turns it off.
 
 ## What it leaves out
 
